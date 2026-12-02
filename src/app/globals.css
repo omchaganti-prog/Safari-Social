@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/*
+ * Safari Social design tokens
+ * ---------------------------------------------------------------------------
+ * This file is the single source of truth for colour, type, radius and
+ * shadow values. Components use Tailwind utilities generated from these
+ * tokens (e.g. `bg-canvas`, `text-ink`, `bg-orange-500`), never raw hex values.
+ *
+ * Brand base colours were extracted from the official Safari Car Wash logo.
+ * The 50-900 scales are derived by mixing each base with white (lighter) or a
+ * warm plum-black (darker). The logo's own background is exactly #EAE7D1
+ * (cream-500), so the logo blends in wherever it sits on `bg-canvas`.
+ *
+ * Contrast notes (WCAG 2.x, measured):
+ *   plum-500 on orange-500  4.86:1  -> primary buttons use plum text
+ *   white on orange-500     2.67:1  -> never use white text on orange
+ *   white on teal-600       5.25:1  -> solid teal buttons use teal-600
+ *   teal-700 on cream-500   5.45:1  -> teal text uses teal-700, not teal-500
+ *   plum-500 on cream-500  10.39:1  -> body text
+ *   plum-400 on cream-500   5.25:1  -> muted text
+ */
+
+@theme {
+  /* Reset Tailwind's default palette so only approved colours exist. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Brand: orange - primary actions and selected highlights */
+  --color-orange-50: #fdf6ef;
+  --color-orange-100: #faeadc;
+  --color-orange-200: #f5d5b9;
+  --color-orange-300: #efbd92;
+  --color-orange-400: #e8a368;
+  --color-orange-500: #e2893d;
+  --color-orange-600: #c37637;
+  --color-orange-700: #a36230;
+  --color-orange-800: #804d29;
+  --color-orange-900: #5d3722;
+
+  /* Brand: teal - secondary actions, supporting accents, positive status */
+  --color-teal-50: #f1f5f4;
+  --color-teal-100: #e0e9e7;
+  --color-teal-200: #c2d4ce;
+  --color-teal-300: #a0bcb3;
+  --color-teal-400: #7aa195;
+  --color-teal-500: #558777;
+  --color-teal-600: #4c7467;
+  --color-teal-700: #436158;
+  --color-teal-800: #3a4c46;
+  --color-teal-900: #303634;
+
+  /* Brand: plum - text, navigation, strong contrast */
+  --color-plum-50: #f0eeef;
+  --color-plum-100: #ded8da;
+  --color-plum-200: #bdb2b6;
+  --color-plum-300: #98878d;
+  --color-plum-400: #6f5761;
+  --color-plum-500: #472834;
+  --color-plum-600: #40242f;
+  --color-plum-700: #3a202a;
+  --color-plum-800: #331c25;
+  --color-plum-900: #2b181f;
+
+  /* Brand: cream - backgrounds and large surfaces */
+  --color-cream-50: #fdfdfb;
+  --color-cream-100: #fbfbf7;
+  --color-cream-200: #f7f6ee;
+  --color-cream-300: #f3f2e5;
+  --color-cream-400: #efecdb;
+  --color-cream-500: #eae7d1;
+  --color-cream-600: #c9c5b3;
+  --color-cream-700: #a9a295;
+  --color-cream-800: #847c73;
+  --color-cream-900: #5f5551;
+
+  /* Status colours (not brand colours: orange never doubles as an error) */
+  --color-danger-50: #fdf1f0;
+  --color-danger-100: #fadedb;
+  --color-danger-600: #b3372b;
+  --color-danger-700: #962d23;
+  --color-danger-800: #75231c;
+  --color-warning-50: #fdf7e8;
+  --color-warning-100: #faecc6;
+  --color-warning-500: #d9a21b;
+  --color-warning-800: #6b4a06;
+
+  /* Semantic aliases - prefer these in components */
+  --color-canvas: var(--color-cream-500); /* app background, matches logo */
+  --color-surface: var(--color-white); /* cards, panels, inputs */
+  --color-surface-muted: var(--color-cream-200); /* subtle fills, disabled */
+  --color-ink: var(--color-plum-500); /* primary text and headings */
+  --color-ink-muted: var(--color-plum-400); /* secondary text */
+  --color-ink-subtle: var(--color-plum-300); /* disabled text, decoration */
+  --color-line: var(--color-cream-600); /* dividers, card borders */
+  --color-line-strong: var(--color-plum-300); /* input borders (3:1+) */
+  --color-focus: var(--color-teal-600); /* focus ring on light surfaces */
+
+  /* Radius - restrained, not pill-shaped cards */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Shadows tinted with plum so they read warm on cream */
+  --shadow-card: 0 1px 2px rgb(71 40 52 / 0.06), 0 1px 3px rgb(71 40 52 / 0.06);
+  --shadow-raised: 0 4px 12px rgb(71 40 52 / 0.1), 0 1px 3px rgb(71 40 52 / 0.08);
+  --shadow-overlay: 0 16px 40px rgb(43 24 31 / 0.22);
+}
+
+/*
+ * Font tokens reference CSS variables set by next/font in the root layout
+ * (see src/styles/fonts.ts).
+ *   font-sans    -> Nunito Sans, all interface text
+ *   font-display -> Archivo at expanded width, headings only (approved Option A)
+ */
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display--font-variation-settings: "wdth" 118;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: "kern";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  /* Visible, consistent keyboard focus everywhere; mouse clicks stay clean. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-orange-200);
+    color: var(--color-plum-700);
+  }
+
+  dialog::backdrop {
+    background: rgb(43 24 31 / 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
